@@ -69,7 +69,7 @@ concurrency:
 jobs:
   build:
     name: Build uYouEnhanced
-    runs-on: macos-26-intel
+    runs-on: macos-15
     permissions:
       contents: write
 
@@ -142,11 +142,10 @@ jobs:
           done
           echo "Broken pipe fixes applied"
 
-      - name: Install cyan and tbd
+      - name: Install cyan
         run: |
           pipx install https://github.com/asdfzxcvbn/pyzule-rw/archive/main.zip
-          wget --quiet "https://github.com/inoahdev/tbd/releases/download/2.2/tbd-mac" -O /usr/local/bin/tbd
-          chmod +x /usr/local/bin/tbd
+          echo "$HOME/.local/bin" >> $GITHUB_PATH
 
       - name: Hash YT ipa url
         run: |
